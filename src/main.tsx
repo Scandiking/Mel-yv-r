@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { detectLang } from './i18n/useT.ts'
 import { Capacitor } from '@capacitor/core'
 import { registerSW } from 'virtual:pwa-register'
@@ -30,6 +31,8 @@ document.documentElement.lang = lang === 'no' ? 'no' : 'en';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 )

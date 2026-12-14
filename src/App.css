@@ -68,11 +68,26 @@
   line-height: 1.6;
 }
 
+.status-btn {
+  font: inherit;
+  color: var(--text-2);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
 .app-footer {
   padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
   text-align: center;
 }
 
+.app-footer p {
+  margin: 0 0 0.4rem;
+}
+
+.app-footer p,
 .app-footer a {
   font-size: 0.7rem;
   color: var(--text-4);

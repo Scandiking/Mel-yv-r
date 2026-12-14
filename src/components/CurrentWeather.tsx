@@ -63,10 +63,18 @@ function CompassRose({ speed, fromDeg }: { speed: number; fromDeg: number }) {
 interface Props {
   current: ForecastTimestep;
   stale: boolean;
+  updatedAt: number | null;
 }
 
-export function CurrentWeather({ current, stale }: Props) {
+export function CurrentWeather({ current, stale, updatedAt }: Props) {
   const t = useT();
+  // Include the weekday when the data is from another day
+  const updated = updatedAt === null ? null : new Date(updatedAt);
+  const updatedLabel = updated && t.updated(updated.toLocaleString(t.dateLocale, {
+    weekday: updated.toDateString() === new Date().toDateString() ? undefined : 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }));
   const details = current.data.instant.details;
   const next = current.data.next_1_hours ?? current.data.next_6_hours;
   const symbolCode = next?.summary.symbol_code ?? 'cloudy';
@@ -75,7 +83,11 @@ export function CurrentWeather({ current, stale }: Props) {
 
   return (
     <div className={styles.card}>
-      {stale && <span className={styles.stale}>{t.offline}</span>}
+      {updatedLabel && (
+        <span className={stale ? styles.stale : styles.updated}>
+          {stale ? `${t.offline} · ${updatedLabel}` : updatedLabel}
+        </span>
+      )}
 
       <div className={styles.hero}>
         <div className={styles.readingCol}>

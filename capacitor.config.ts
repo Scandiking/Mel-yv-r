@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   android: {
     // Custom User-Agent so api.met.no can identify the app
-    overrideUserAgent: 'MeloyvaerApp/1.0 https://github.com/meloyvaer/app',
+    overrideUserAgent: 'MeloyvaerApp/1.0 https://github.com/Scandiking/Mel-yv-r',
   },
 };
 

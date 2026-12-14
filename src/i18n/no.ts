@@ -116,6 +116,13 @@ export const no: Translations = {
   coordsSuffix: '° Ø',
 
   offline: 'Offline',
+  updated: (time) => `Oppdatert ${time}`,
+  retry: 'Prøv igjen',
+  tidesUnavailable: 'Tidevannsdata er ikke tilgjengelig akkurat nå.',
+  dataCredit: 'Vær- og tidevannsdata:',
+  placeCredit: 'Stedsnavn:',
+  crashMessage: 'Noe gikk galt i appen.',
+  crashReload: 'Tøm mellomlager og last på nytt',
   humidity: 'Fuktighet',
   precipitation: 'Nedbør',
   windFrom: (dir) => `fra ${dir}`,

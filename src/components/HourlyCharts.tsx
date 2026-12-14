@@ -252,9 +252,10 @@ const SYNC_ID = 'hourly-charts';
 interface Props {
   timeseries: ForecastTimestep[];
   tides?: TidalResponse | null;
+  tidesFailed?: boolean;
 }
 
-export function HourlyCharts({ timeseries, tides }: Props) {
+export function HourlyCharts({ timeseries, tides, tidesFailed }: Props) {
   const t = useT();
   const compassDir = makeCompassDir(t.cardinals);
   const now = Date.now();
@@ -473,6 +474,8 @@ export function HourlyCharts({ timeseries, tides }: Props) {
 
         </div>
       </div>
+
+      {tidesFailed && <p className={styles.hint}>{t.tidesUnavailable}</p>}
 
       <div className={styles.legend}>
         <span className={styles.legendItem}>

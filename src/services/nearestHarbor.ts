@@ -34,7 +34,13 @@ const HARBORS: { name: string; lat: number; lon: number }[] = [
   { name: 'Ålesund',      lat: 62.47, lon:  6.15 },
 ];
 
-export function findNearestHarbor(lat: number, lon: number): string {
+export const HARBOR_NAMES = HARBORS.map((h) => h.name);
+
+/** Further away than this, a Norwegian station says nothing about the local tide. */
+const MAX_DISTANCE_KM = 200;
+const KM_PER_DEGREE = 111.2;
+
+export function findNearestHarbor(lat: number, lon: number): string | null {
   const cosLat = Math.cos((lat * Math.PI) / 180);
   let best = HARBORS[0];
   let bestDist = Infinity;
@@ -44,5 +50,5 @@ export function findNearestHarbor(lat: number, lon: number): string {
     const dist = dlat * dlat + dlon * dlon;
     if (dist < bestDist) { bestDist = dist; best = h; }
   }
-  return best.name;
+  return Math.sqrt(bestDist) * KM_PER_DEGREE <= MAX_DISTANCE_KM ? best.name : null;
 }

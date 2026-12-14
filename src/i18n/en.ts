@@ -116,6 +116,13 @@ export const en: Translations = {
   coordsSuffix: '° E',
 
   offline: 'Offline',
+  updated: (time) => `Updated ${time}`,
+  retry: 'Try again',
+  tidesUnavailable: 'Tide data is not available right now.',
+  dataCredit: 'Weather and tide data:',
+  placeCredit: 'Place names:',
+  crashMessage: 'Something went wrong in the app.',
+  crashReload: 'Clear cached data and reload',
   humidity: 'Humidity',
   precipitation: 'Precipitation',
   windFrom: (dir) => `from ${dir}`,
