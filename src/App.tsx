@@ -9,6 +9,8 @@ import { CurrentWeather } from './components/CurrentWeather';
 import { HourlyForecast } from './components/HourlyForecast';
 import { HourlyCharts } from './components/HourlyCharts';
 import { DailyForecast } from './components/DailyForecast';
+import { NoPortToast } from './components/NoPortToast';
+import { findNearestHarbor } from './services/nearestHarbor';
 import { useT } from './i18n/useT';
 import './App.css';
 
@@ -110,6 +112,10 @@ export default function App() {
           <DailyForecast timeseries={timeseries} />
         )}
       </div>
+
+      {geo.lat !== null && geo.lon !== null && findNearestHarbor(geo.lat, geo.lon) === null && (
+        <NoPortToast key={`${geo.lat},${geo.lon}`} onChangeLocation={geo.resetLocation} />
+      )}
 
       <footer className="app-footer">
         <p>

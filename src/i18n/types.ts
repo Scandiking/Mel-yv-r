@@ -30,6 +30,8 @@ export interface Translations {
   updated: (time: string) => string;
   retry: string;
   tidesUnavailable: string;
+  noPortNearby: string;
+  close: string;
   dataCredit: string;
   placeCredit: string;
   crashMessage: string;

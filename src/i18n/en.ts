@@ -118,6 +118,8 @@ export const en: Translations = {
   offline: 'Offline',
   updated: (time) => `Updated ${time}`,
   retry: 'Try again',
+  noPortNearby: 'This app has no tide port near this position. Choose a place on the Norwegian coast.',
+  close: 'Close',
   tidesUnavailable: 'Tide data is not available right now.',
   dataCredit: 'Weather and tide data:',
   placeCredit: 'Place names:',

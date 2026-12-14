@@ -118,6 +118,8 @@ export const no: Translations = {
   offline: 'Offline',
   updated: (time) => `Oppdatert ${time}`,
   retry: 'Prøv igjen',
+  noPortNearby: 'Appen har ingen tidevannshavn i nærheten av denne posisjonen. Velg et sted på norskekysten.',
+  close: 'Lukk',
   tidesUnavailable: 'Tidevannsdata er ikke tilgjengelig akkurat nå.',
   dataCredit: 'Vær- og tidevannsdata:',
   placeCredit: 'Stedsnavn:',
