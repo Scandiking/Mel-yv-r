@@ -21,7 +21,7 @@ The repository is named `Mel-yv-r` on GitHub due to special-character limitation
 
 **Android:** [Download APK](https://github.com/Scandiking/Mel-yv-r/releases/latest). Not on the Play Store ([why](https://keepandroidopen.org)); Android will show a few "unknown sources" warnings on install.
 
-**iOS:** Not available. Requires a Mac, an iPhone, and a $99/year Apple Developer subscription. I have none of that.
+**iOS:** Not available. Requires a Mac, an iPhone, and a $99/year Apple Developer subscription. I'm not paying the walled garden tax.
 
 ## Table of Contents
 
