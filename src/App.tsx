@@ -9,6 +9,8 @@ import { CurrentWeather } from './components/CurrentWeather';
 import { HourlyForecast } from './components/HourlyForecast';
 import { HourlyCharts } from './components/HourlyCharts';
 import { DailyForecast } from './components/DailyForecast';
+import { NoPortToast } from './components/NoPortToast';
+import { findNearestHarbor } from './services/nearestHarbor';
 import { useT } from './i18n/useT';
 import './App.css';
 
@@ -45,15 +47,21 @@ export default function App() {
     );
   }
 
-  if (weather.error && !weather.data) {
+  if (!weather.data) {
     return (
       <div className="status">
         <p className="error-msg">{t.weatherLoadError}<br />{weather.error}</p>
+        <button className="status-btn" onClick={weather.retry}>{t.retry}</button>
+        <button className="status-btn" onClick={geo.resetLocation}>{t.changeLocation}</button>
       </div>
     );
   }
 
-  const timeseries = weather.data?.properties.timeseries ?? [];
+  // Saved data may be hours old: start at the step that covers the current time
+  const allSteps = weather.data.properties.timeseries;
+  const now = Date.now();
+  const firstIndex = allSteps.findLastIndex((step) => new Date(step.time).getTime() <= now);
+  const timeseries = allSteps.slice(Math.max(firstIndex, 0));
   const current = timeseries[0];
 
   return (
@@ -77,7 +85,7 @@ export default function App() {
 
       <div className="sec-current">
         {current && (
-          <CurrentWeather current={current} stale={weather.stale} />
+          <CurrentWeather current={current} stale={weather.stale} updatedAt={weather.updatedAt} />
         )}
       </div>
 
@@ -93,7 +101,7 @@ export default function App() {
 
       <div className="sec-charts">
         {timeseries.length > 0 && (
-          <HourlyCharts timeseries={timeseries} tides={tides.data} />
+          <HourlyCharts timeseries={timeseries} tides={tides.data} tidesFailed={!!tides.error && !tides.data} />
         )}
       </div>
 
@@ -105,7 +113,16 @@ export default function App() {
         )}
       </div>
 
+      {geo.lat !== null && geo.lon !== null && findNearestHarbor(geo.lat, geo.lon) === null && (
+        <NoPortToast key={`${geo.lat},${geo.lon}`} onChangeLocation={geo.resetLocation} />
+      )}
+
       <footer className="app-footer">
+        <p>
+          {t.dataCredit} <a href="https://api.met.no/doc/License" target="_blank" rel="noopener">MET Norway</a>
+          {' · '}
+          {t.placeCredit} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        </p>
         <a href="/personvern.html">{t.privacy}</a>
       </footer>
     </main>

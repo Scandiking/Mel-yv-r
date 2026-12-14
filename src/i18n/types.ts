@@ -27,6 +27,15 @@ export interface Translations {
   coordsSuffix: string;
 
   offline: string;
+  updated: (time: string) => string;
+  retry: string;
+  tidesUnavailable: string;
+  noPortNearby: string;
+  close: string;
+  dataCredit: string;
+  placeCredit: string;
+  crashMessage: string;
+  crashReload: string;
   humidity: string;
   precipitation: string;
   windFrom: (dir: string) => string;

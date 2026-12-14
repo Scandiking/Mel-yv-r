@@ -41,6 +41,19 @@
   padding: 0.15rem 0.4rem;
 }
 
+.updated {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  padding: 0.15rem 0.4rem;
+}
+
 .hero {
   display: flex;
   align-items: flex-start;

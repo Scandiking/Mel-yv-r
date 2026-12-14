@@ -11,12 +11,20 @@ interface DayData {
   rain: number;
 }
 
+// Local calendar date (YYYY-MM-DD). toISOString() would give the UTC date, which
+// is the wrong day just after midnight in Norway.
+function localDateKey(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 function groupByDay(timeseries: ForecastTimestep[], dateLocale: string, today: string): DayData[] {
   const days = new Map<string, { temps: number[]; symbols: string[]; rain: number }>();
 
   for (const step of timeseries) {
     const date = new Date(step.time);
-    const key = date.toISOString().slice(0, 10);
+    const key = localDateKey(date);
     if (!days.has(key)) days.set(key, { temps: [], symbols: [], rain: 0 });
     const d = days.get(key)!;
     d.temps.push(step.data.instant.details.air_temperature);
@@ -27,12 +35,12 @@ function groupByDay(timeseries: ForecastTimestep[], dateLocale: string, today: s
     }
   }
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = localDateKey(new Date());
   return Array.from(days.entries())
     .filter(([key]) => key >= todayKey)
     .slice(0, 7)
     .map(([key, { temps, symbols, rain }]) => {
-      const date = new Date(key + 'T12:00:00Z');
+      const date = new Date(`${key}T12:00:00`);
       const label =
         key === todayKey
           ? today

@@ -80,7 +80,7 @@
     <main>
       <a class="back" href="/">← Tilbake til appen</a>
       <h1>Personvern</h1>
-      <p class="updated">Sist oppdatert: juli 2026</p>
+      <p class="updated">Sist oppdatert: desember 2026</p>
 
       <p>
         Meløyvær er et lite, personlig værvarsel-prosjekt uten selskap bak seg, ingen
@@ -109,8 +109,8 @@
         værende på din egen enhet, aldri sendt til oss:
       </p>
       <ul>
-        <li>Værvarsel (mellomlagret i 30 minutter, for raskere lasting)</li>
-        <li>Tidevannsvarsel (mellomlagret i 1 time)</li>
+        <li>Siste værvarsel (hentes på nytt etter 30 minutter, vises i inntil 48 timer hvis du er uten nett)</li>
+        <li>Siste tidevannsvarsel (hentes på nytt etter 1 time, vises i inntil 48 timer uten nett)</li>
         <li>Stedsnavnet for posisjonen din (slår opp navnet én gang, husker det)</li>
         <li>Om du har valgt GPS eller manuell posisjon</li>
       </ul>
@@ -139,7 +139,7 @@
         </li>
         <li>
           <strong>Vercel</strong> — er verten som drifter appen. Vercel kjører også en liten
-          tjeneste vi har skrevet («edge function») som henter tidevannsdata på vegne av deg.
+          tjeneste vi har skrevet («serverless function») som henter tidevannsdata på vegne av deg.
           Standard drift­data (som IP-adresse og tidspunkt) behandles av Vercel som
           hosting-leverandør.
         </li>

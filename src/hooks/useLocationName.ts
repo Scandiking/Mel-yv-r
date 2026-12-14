@@ -70,7 +70,7 @@ export function useLocationName(lat: number | null, lon: number | null): string 
       `https://nominatim.openstreetmap.org/reverse` +
       `?lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&format=json&accept-language=nb`;
 
-    fetch(url, { headers: { Accept: 'application/json' } })
+    fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10_000) })
       .then((r) => r.json() as Promise<NominatimResponse>)
       .then((data) => {
         const n = pickName(data.address);

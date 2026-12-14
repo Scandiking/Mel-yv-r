@@ -25,14 +25,17 @@ export async function fetchTides(lat: number, lon: number): Promise<TidalRespons
   const native = isNative();
   const base = native ? 'https://api.met.no/weatherapi/tidalwater/1.1/' : '/api/tides';
   // API expects lowercase harbor name
-  const harbor = findNearestHarbor(lat, lon).toLowerCase();
+  const nearest = findNearestHarbor(lat, lon);
+  if (!nearest) return null;
+  const harbor = nearest.toLowerCase();
   const url = `${base}?harbor=${encodeURIComponent(harbor)}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (res.status === 422 || res.status === 404) return null;
   if (!res.ok) throw new Error(`Tidal fetch ${res.status}`);
   if (!native) return res.json();
 
   const text = await res.text();
-  const displayName = harbor.charAt(0).toUpperCase() + harbor.slice(1);
-  return parseTidalText(text, displayName);
+  const parsed = parseTidalText(text, nearest);
+  if (parsed.tideLocations[0].tide.length === 0) throw new Error('Unreadable tidal response');
+  return parsed;
 }
